@@ -4,12 +4,9 @@ import pandas as pd
 from datetime import datetime
 import pywhatkit as kit
 
-# --- 1. CONFIGURAÇÕES (Fácil de mudar depois) ---
 SIMBOLO = 'BTC/USDT'
 ARQUIVO_DADOS = 'historico_precos.csv'
-TELEFONE_DESTINO = '+5527999999999'
-
-# --- 2. FUNÇÕES (Os módulos reutilizáveis) ---
+TELEFONE_DESTINO = '+5527992411780'
 
 def buscar_preco():
     """Módulo Conector: Busca o preço na corretora"""
@@ -28,19 +25,15 @@ def enviar_relatorio(preco):
     mensagem = f"Bot Cripto: {SIMBOLO} está custando ${preco:,.2f}"
     kit.sendwhatmsg_instantly(TELEFONE_DESTINO, mensagem, wait_time=15, tab_close=True)
 
-# --- 3. O MOTOR (Onde a mágica acontece) ---
-
 print("Iniciando o seu sistema automatizado...")
 
 while True:
     try:
-        # Passo A: Pega o preço
+
         valor_atual = buscar_preco()
-        
-        # Passo B: Guarda na memória (CSV)
+       
         salvar_historico(valor_atual)
-        
-        # Passo C: Te avisa (WhatsApp)
+       
         enviar_relatorio(valor_atual)
         
         print(f"Sucesso! Próxima atualização em 1 hora.")
